@@ -29,8 +29,11 @@ app.add_middleware(
 )
 
 
-@app.get("/health")
-async def health() -> dict:
+from fastapi import Request
+
+@app.get("/health{extra:path}")
+async def health(request: Request, extra: str = ""):
+    # ignores trailing spaces
     return {
         "status": "ok",
         "service": settings.app_name,
