@@ -1,35 +1,71 @@
-# BrandPilot Backend (FastAPI)
+# BrandForge Backend (FastAPI)
 
-## Run locally
+FastAPI backend for BrandForge AI. It exposes endpoints for idea understanding and full brand plan generation using OpenRouter.
 
-1. Create virtual env and activate it.
-2. Install dependencies:
+## Stack
+
+- FastAPI
+- Uvicorn
+- Python 3.11
+- Pydantic / pydantic-settings
+- httpx
+- OpenRouter API (`google/gemma-3-4b-it:free`)
+- Motor / PyMongo (optional)
+
+## Local Run
+
+### 1) Create and activate virtual environment
+
+```bash
+python -m venv .venv
+# Windows
+.venv\Scripts\activate
+# macOS/Linux
+# source .venv/bin/activate
+```
+
+### 2) Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-3. Copy env file:
+### 3) Configure environment
 
-```bash
-cp .env.example .env
+Create `.env` in this folder:
+
+```dotenv
+APP_NAME=BrandForge Backend
+APP_ENV=dev
+FRONTEND_ORIGIN=http://localhost:3000
+
+OPENROUTER_API_KEY=your_openrouter_api_key
+OPENROUTER_MODEL=google/gemma-3-4b-it:free
+
+MONGODB_URI=
+MONGODB_DB=brandforge
 ```
 
-4. Start server:
+### 4) Start server
 
 ```bash
 uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-Server docs:
-- Swagger: http://localhost:8000/docs
-- Health: http://localhost:8000/health
+## Available Endpoints
 
-## First module endpoint
+- `GET /health`
+- `POST /v1/idea/understand`
+- `POST /v1/plan/generate`
+
+## API Docs
+
+- Swagger UI: http://localhost:8000/docs
+- OpenAPI JSON: http://localhost:8000/openapi.json
+
+## Sample Request
 
 `POST /v1/idea/understand`
-
-Sample body:
 
 ```json
 {
@@ -43,4 +79,15 @@ Sample body:
 }
 ```
 
-MongoDB Atlas is optional. If `MONGODB_URI` is set, requests are persisted in `idea_runs` collection.
+## Deployment Notes (Render)
+
+- Root directory: `brandpilot-backend`
+- Build command: `pip install -r requirements.txt`
+- Start command: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+- Health check path: `/health`
+- Python version pin: `runtime.txt` and `.python-version`
+
+## Notes
+
+- MongoDB is optional.
+- If `MONGODB_URI` is empty, backend still runs normally.
