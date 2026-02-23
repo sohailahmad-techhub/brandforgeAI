@@ -1,12 +1,10 @@
 # BrandForge AI
 
-BrandForge AI is an AI-powered brand launch assistant for Pakistan. It helps generate end-to-end brand planning outputs such as idea understanding, brand identity direction, naming, positioning, and launch strategy.
+BrandForge AI is an AI-powered platform that helps aspiring entrepreneurs launch brands in Pakistan faster and smarter. It combines market-aware strategy, brand identity direction, naming support, and launch planning into one guided workflow. Instead of spending weeks on research and planning, users can generate practical, localized brand insights in minutes. The platform is built for speed, clarity, and execution. So founders can move from idea to launch with confidence.
 
 ## Live Deployment
 
 - Frontend (Vercel): https://brandforgeai.vercel.app
-- Backend (Render): https://brandforge-ai-backend.onrender.com
-- Backend Health Check: https://brandforge-ai-backend.onrender.com/health
 
 ## Project Overview
 
@@ -32,8 +30,6 @@ This repository contains:
 - React 19
 - TypeScript
 - Tailwind CSS 4
-- Zustand (state management)
-- Framer Motion
 
 ### Backend
 
@@ -91,7 +87,7 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-Create or update `brandpilot-backend/.env`:
+Create `brandpilot-backend/.env`:
 
 ```dotenv
 APP_NAME=BrandForge Backend
@@ -137,12 +133,6 @@ npm run dev
 ```
 
 
-## API Endpoints
-
-- `GET /health`
-- `POST /v1/idea/understand`
-- `POST /v1/plan/generate`
-
 
 ## Team
 
@@ -153,7 +143,7 @@ npm run dev
 ### Team Members
 
 - Sohail Ahmad — Frontend Developer
-- Sadia Arif Cheema — Documentation 
+- Sadia Arif Cheema — Documentation/Presentation
 - Usama Shafqat 
 
 
